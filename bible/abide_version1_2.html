@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101812">
+<title>Abide — Faith Journey</title>
+<style>
+:root{--bg:#101812;--panel:#19251d;--panel2:#202e24;--line:#304235;--cream:#f5f0df;--muted:#b8c2b1;--gold:#d9b86c;--green:#9fbd91;--danger:#d99585;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#243629 0,#101812 55%);color:var(--cream);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:0 auto;padding:env(safe-area-inset-top) 16px calc(94px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 2px 18px}.brand{font:28px Georgia,serif;letter-spacing:.4px}.brand span{color:var(--gold)}.subbrand{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:2px}.level-pill{border:1px solid #5c6749;border-radius:999px;padding:8px 12px;color:var(--gold);font-size:12px;font-weight:700}
+h1,h2,h3,p{margin-top:0}h1{font:30px Georgia,serif;margin-bottom:7px}h2{font:23px Georgia,serif;margin-bottom:8px}h3{font-size:15px;margin-bottom:8px}p{color:var(--muted);line-height:1.5}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.8px;color:var(--gold);font-weight:700}
+.card{background:linear-gradient(145deg,rgba(34,48,38,.98),rgba(24,36,28,.98));border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:13px 0;box-shadow:0 12px 28px #0002}.hero{padding:22px;background:linear-gradient(135deg,#334b37,#1b2b20 68%,#202c22);border-color:#53684c}.hero p{margin-bottom:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.progress{height:9px;border-radius:99px;background:#0e1711;overflow:hidden;margin:12px 0 7px}.progress>div{height:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:99px;transition:width .25s}.small{font-size:12px;color:var(--muted)}
+.verse{font:21px/1.5 Georgia,serif;color:var(--cream);margin:12px 0}.ref{color:var(--gold);font-size:12px;font-weight:700}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.btn{border:1px solid #61704f;background:#344633;color:var(--cream);border-radius:13px;padding:11px 14px;font-weight:650}.btn.primary{background:var(--gold);color:#1a2118;border-color:var(--gold)}.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted)}.btn.danger{color:var(--danger);border-color:#76534c;background:transparent}.btn:disabled{opacity:.45;cursor:not-allowed}
+.quest{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.quest:last-child{border:0;padding-bottom:0}.check{width:25px;height:25px;border:1.5px solid #819176;border-radius:8px;display:grid;place-items:center;flex-shrink:0;color:#142017;background:transparent}.check.done{background:var(--green);border-color:var(--green)}.quest-main{flex:1}.quest-title{font-weight:650;font-size:14px}.quest-desc{font-size:12px;color:var(--muted);margin-top:3px}.xp{font-size:12px;color:var(--gold);white-space:nowrap}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#111b14f2;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:9px 8px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}.nav-inner{width:min(760px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.nav button{background:transparent;border:0;color:#9da99b;padding:8px 3px;border-radius:12px;font-size:11px}.nav button .ico{display:block;font-size:20px;margin-bottom:3px}.nav button.active{background:#293a2c;color:var(--gold)}
+.view{display:none}.view.active{display:block}.field{width:100%;background:#111b14;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--cream);outline:none}.field:focus{border-color:var(--gold)}textarea.field{min-height:125px;resize:vertical}label{display:block;font-size:13px;color:var(--muted);margin:13px 0 7px}.note{font-size:12px;color:#aab6a4;line-height:1.5}.prayer-item{white-space:pre-wrap;background:#111b14;border:1px solid var(--line);padding:13px;border-radius:12px;margin-top:9px;color:var(--cream);font-size:14px}.badge{display:inline-flex;align-items:center;border:1px solid #5d6d4e;background:#293a2c;color:var(--gold);border-radius:99px;padding:7px 10px;font-size:12px;margin:4px 4px 0 0}.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}.footer{text-align:center;font-size:11px;color:#899788;padding:20px 8px}.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--cream);color:#172017;padding:10px 15px;border-radius:99px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10;max-width:90%;text-align:center}.toast.show{opacity:1}.passage{font:18px/1.65 Georgia,serif;color:var(--cream)}.passage p{color:var(--cream);margin-bottom:12px}.passage sup{color:var(--gold);font:11px system-ui;margin-right:5px}
+@media(min-width:600px){.app{padding-left:24px;padding-right:24px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two .card{margin:8px 0}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">abide<span>.</span></div><div class="subbrand">A daily faith journey</div></div><div class="level-pill" id="levelPill">LEVEL 1</div></header>
+<main>
+<section class="view active" id="home">
+ <div class="hero card"><div class="eyebrow" id="todayLabel">YOUR JOURNEY</div><h1>Walk with Jesus.</h1><p>Small moments with God matter. Take one step at a time.</p><div class="row" style="margin-top:20px"><strong id="xpText">0 XP</strong><span class="small" id="nextLevel">100 XP to Level 2</span></div><div class="progress"><div id="xpBar" style="width:0%"></div></div><div class="small">Your level tracks game progress—not God's love for you.</div></div>
+ <div class="card"><div class="eyebrow">TODAY'S SCRIPTURE</div><div class="verse" id="dailyVerse">“I am the vine, ye are the branches: He that abideth in me, and I in him, the same bringeth forth much fruit.”</div><div class="ref" id="dailyRef">John 15:5 · KJV</div><p style="margin:12px 0 0">Reflect: What could it look like to stay connected to Jesus in one ordinary moment today?</p><div class="actions"><button class="btn primary" id="homeReflectBtn" onclick="complete('scripture')">I reflected on this · +15 XP</button><button class="btn ghost" onclick="showView('bible')">Read passage</button></div></div>
+ <div class="two"><div class="card"><div class="eyebrow">DAILY QUESTS</div><h2 id="questCount">0 / 3</h2><p class="small">Simple ways to make space for God.</p><div id="homeQuests"></div><button class="btn ghost" onclick="showView('quests')" style="margin-top:12px;width:100%">View all quests</button></div><div class="card"><div class="eyebrow">YOUR JOURNAL</div><h2>Make room to pray.</h2><p>Write what's on your heart. Your entries stay on this device.</p><button class="btn" onclick="showView('prayer')">Open prayer journal</button></div></div>
+ <div class="card"><div class="eyebrow">A GENTLE REMINDER</div><h3>Faith isn't a scoreboard.</h3><p style="margin-bottom:0">You don't earn God's love with points, perfect routines, or streaks. This game is simply a tool to encourage time with Him. If you miss a day, you can begin again without penalty.</p></div>
+</section>
+<section class="view" id="bible">
+<div class="eyebrow">WORLD ENGLISH BIBLE · PUBLIC DOMAIN</div>
+<h1> Bible</h1>
+<p>Explore all 66 books of Scripture. Choose a book and chapter to begin reading.</p>
+<div class="card">
+<label for="bibleBook">Book</label><select class="field" id="bibleBook"></select>
+<label for="bibleChapter">Chapter</label><select class="field" id="bibleChapter"></select>
+<label for="bibleSearch">Search this book</label><input class="field" id="bibleSearch" type="search" placeholder="Search words in this book">
+<div class="actions"><button class="btn ghost" id="prevChapter">← Previous</button><button class="btn ghost" id="nextChapter">Next →</button></div>
+<div id="bibleStatus" class="note" style="margin-top:12px">Choose a book to load its text.</div>
+</div>
+<div class="card"><div class="row"><h2 id="bibleHeading">Genesis 1</h2><span class="badge">WEB</span></div><div id="biblePassage" class="passage"><p class="note">Your Bible passage will appear here.</p></div></div>
+<div class="card"><h3>Think it through</h3><p>What do you learn about God in this passage? What stands out to you?</p><label for="reflection">My reflection (optional)</label><textarea class="field" id="reflection" placeholder="One thing that stood out to me..."></textarea><div class="actions"><button class="btn" onclick="saveReflection()">Save reflection</button><button class="btn primary" onclick="complete('bible')">I've read today · +20 XP</button></div></div>
+</section>
+<section class="view" id="quests"><div class="eyebrow">YOUR DAILY PATH</div><h1>Quests</h1><p>Choose a small step. Complete it in real life, then mark it here.</p><div class="card" id="allQuests"></div><div class="card"><h3>Weekly kindness challenge</h3><p>Look for one practical way to encourage or help someone this week. It doesn't need to be big or public.</p><button class="btn primary" id="weeklyBtn" onclick="complete('kindness')">I did this · +25 XP</button><p class="note" style="margin:12px 0 0" id="weeklyStatus">One challenge each week.</p></div><p class="note">Quest rewards are just playful encouragement. They don't measure your faith or your worth.</p></section>
+<section class="view" id="prayer"><div class="eyebrow">QUIET MOMENT</div><h1>Prayer journal</h1><p>Be honest. You don't need perfect words.</p><div class="card"><label for="prayerText">What's on your heart today?</label><textarea class="field" id="prayerText" placeholder="God, today I'm thankful for..."></textarea><div class="actions"><button class="btn primary" onclick="savePrayer()">Save entry</button></div><p class="note" style="margin:12px 0 0">Entries are saved locally in this browser on this device. They are not synced or backed up.</p></div><div class="row"><h2>Previous entries</h2><span class="small" id="prayerCount">0 entries</span></div><div id="prayerList"></div></section>
+<section class="view" id="progress"><div class="eyebrow">YOUR JOURNEY</div><h1>Progress</h1><div class="card"><div class="row"><div><div class="small">CURRENT LEVEL</div><h2 id="bigLevel">1</h2></div><div style="text-align:right"><div class="small">TOTAL XP</div><h2 id="bigXP">0</h2></div></div><div class="progress"><div id="bigBar" style="width:0%"></div></div><p class="small" id="progressText">Keep taking small steps.</p></div><div class="card"><h2>Achievements</h2><div id="achievements"></div></div><div class="card"><h3>Your data</h3><p class="note">Your progress and journal are stored in this browser on this device. Clearing browser data may erase them. Export a backup occasionally.</p><div class="actions"><button class="btn" onclick="exportData()">Export my progress</button><button class="btn ghost" onclick="importData()">Import backup</button><input id="importFile" type="file" accept="application/json,.json" hidden onchange="handleImport(event)"></div><button class="btn danger" onclick="resetData()" style="margin-top:12px">Reset all game data</button></div></section>
+</main><div class="footer">Made to encourage time with God · Version 1.2</div></div>
+<nav class="nav"><div class="nav-inner">
+<button class="active" data-view="home" onclick="showView('home')"><span class="ico">⌂</span>Home</button>
+<button data-view="bible" onclick="showView('bible')"><span class="ico">▤</span>Bible</button>
+<button data-view="quests" onclick="showView('quests')"><span class="ico">✧</span>Quests</button>
+<button data-view="prayer" onclick="showView('prayer')"><span class="ico">♡</span>Prayer</button>
+<button data-view="progress" onclick="showView('progress')"><span class="ico">◈</span>Progress</button>
+</div></nav><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const KEY='abide_v1_1_save';
+const questDefs=[
+ {id:'prayer',title:'Make time to pray',desc:'Set aside a few quiet minutes to talk with God.',xp:15},
+ {id:'bible',title:'Read a Bible passage',desc:'Read John 15:1–5 slowly and think about it.',xp:20},
+ {id:'kindnessDaily',title:'Show someone kindness',desc:'Encourage, help, listen, or serve someone.',xp:15}
+];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function weekKey(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+4-(d.getDay()||7));const y=d.getFullYear();const start=new Date(y,0,1);return y+'-W'+String(Math.ceil((((d-start)/86400000)+1)/7)).padStart(2,'0')}
+function fresh(){return {xp:0,day:today(),week:weekKey(),completed:{},weeklyKindness:false,prayers:[],reflections:[]}}
+function validState(s){return s&&Number.isFinite(s.xp)&&s.xp>=0&&typeof s.completed==='object'&&Array.isArray(s.prayers)&&Array.isArray(s.reflections)}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));return validState(s)?s:fresh()}catch(e){return fresh()}}
+let state=load();
+function rollPeriods(){let changed=false;if(state.day!==today()){state.day=today();state.completed={};changed=true}if(state.week!==weekKey()){state.week=weekKey();state.weeklyKindness=false;changed=true}if(changed)persist()}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){toast('Could not save: device storage may be full. Export your data if possible.')}render()}
+function levelFor(xp){return Math.floor(xp/100)+1}
+function addXP(n){state.xp+=n}
+function complete(id){
+ rollPeriods();
+ if(id==='kindness'){if(state.weeklyKindness){toast('Weekly challenge already completed.');return}state.weeklyKindness=true;addXP(25);persist();toast('Kindness challenge complete · +25 XP');return}
+ const q=questDefs.find(x=>x.id===id);
+ if(!q&&id!=='scripture'){toast('That quest could not be found.');return}
+ if(state.completed[id]){toast('Already completed today.');return}
+ state.completed[id]=true;addXP(q?q.xp:15);persist();toast('Quest complete · +'+(q?q.xp:15)+' XP');
+}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});render()}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderQuests(){
+ const done=questDefs.filter(q=>state.completed[q.id]).length;
+ document.getElementById('questCount').textContent=done+' / '+questDefs.length;
+ const make=q=>`<div class="quest"><button class="check ${state.completed[q.id]?'done':''}" aria-label="Complete ${escapeHTML(q.title)}" onclick="complete('${q.id}')">${state.completed[q.id]?'✓':''}</button><div class="quest-main"><div class="quest-title">${escapeHTML(q.title)}</div><div class="quest-desc">${escapeHTML(q.desc)}</div></div><div class="xp">+${q.xp} XP</div></div>`;
+ document.getElementById('homeQuests').innerHTML=questDefs.slice(0,2).map(make).join('');
+ document.getElementById('allQuests').innerHTML=questDefs.map(make).join()+`<div class="quest"><button class="check ${state.completed.scripture?'done':''}" onclick="complete('scripture')">${state.completed.scripture?'✓':''}</button><div class="quest-main"><div class="quest-title">Reflect on today's verse</div><div class="quest-desc">Spend a moment thinking about John 15:5.</div></div><div class="xp">+15 XP</div></div>`;
+ const wb=document.getElementById('weeklyBtn');wb.disabled=state.weeklyKindness;wb.textContent=state.weeklyKindness?'Completed this week ✓':'I did this · +25 XP';
+ document.getElementById('weeklyStatus').textContent=state.weeklyKindness?'Challenge complete. A new one will be available next week.':'One challenge each week. It resets at the start of a new week.';
+ document.getElementById('homeReflectBtn').disabled=!!state.completed.scripture;document.getElementById('homeReflectBtn').textContent=state.completed.scripture?'Reflection quest completed ✓':'I reflected on this · +15 XP';
+}
+function renderPrayer(){
+ document.getElementById('prayerCount').textContent=state.prayers.length+' entries';
+ const el=document.getElementById('prayerList');
+ el.innerHTML=state.prayers.length?state.prayers.map((p,i)=>`<div class="prayer-item"><div class="row"><span class="small">${escapeHTML(p.date)}</span><button class="btn ghost" style="padding:5px 9px;font-size:11px" onclick="deletePrayer(${i})">Delete</button></div><div style="margin-top:9px">${escapeHTML(p.text)}</div></div>`).reverse().join(''):'<div class="empty">Your journal is ready whenever you are.</div>';
+ const refs=state.reflections;const field=document.getElementById('reflection');if(document.activeElement!==field)field.value=refs.length?refs[refs.length-1].text:'';
+}
+function savePrayer(){const f=document.getElementById('prayerText'),t=f.value.trim();if(!t){toast('Write a few words first.');return}state.prayers.push({text:t,date:new Date().toLocaleString()});f.value='';persist();toast('Prayer entry saved.')}
+function deletePrayer(i){if(!confirm('Delete this prayer journal entry?'))return;state.prayers.splice(i,1);persist();toast('Entry deleted.')}
+function saveReflection(){const f=document.getElementById('reflection'),t=f.value.trim();if(!t){toast('Write a reflection first.');return}state.reflections.push({text:t,date:new Date().toLocaleString()});persist();toast('Reflection saved.')}
+function renderProgress(){
+ const level=levelFor(state.xp),into=state.xp%100,remaining=100-into;
+ document.getElementById('levelPill').textContent='LEVEL '+level;document.getElementById('xpText').textContent=state.xp+' XP';document.getElementById('nextLevel').textContent=remaining+' XP to Level '+(level+1);document.getElementById('xpBar').style.width=into+'%';
+ document.getElementById('bigLevel').textContent=level;document.getElementById('bigXP').textContent=state.xp;document.getElementById('bigBar').style.width=into+'%';document.getElementById('progressText').textContent=into+' / 100 XP toward the next level.';
+ const count=Object.values(state.completed).filter(Boolean).length;
+ const badges=[['First steps','Complete your first daily quest.',count>=1],['Growing rhythm','Complete five daily quests.',count>=5],['Honest words','Save your first prayer journal entry.',state.prayers.length>=1],['Choose kindness','Complete the weekly kindness challenge.',state.weeklyKindness],['Reflective heart','Save a Bible reflection.',state.reflections.length>=1]];
+ document.getElementById('achievements').innerHTML=badges.map(b=>`<span class="badge" style="opacity:${b[2]?1:.42}">${b[2]?'✦':'◇'} ${b[0]}</span><div class="small" style="margin:4px 0 9px">${b[1]}</div>`).join('');
+}
+
+const WEB_BOOKS=[{"name": "Genesis", "file": "02-GENengwebp.usfm"}, {"name": "Exodus", "file": "03-EXOengwebp.usfm"}, {"name": "Leviticus", "file": "04-LEVengwebp.usfm"}, {"name": "Numbers", "file": "05-NUMengwebp.usfm"}, {"name": "Deuteronomy", "file": "06-DEUengwebp.usfm"}, {"name": "Joshua", "file": "07-JOSengwebp.usfm"}, {"name": "Judges", "file": "08-JDGengwebp.usfm"}, {"name": "Ruth", "file": "09-RUTengwebp.usfm"}, {"name": "1 Samuel", "file": "10-1SAengwebp.usfm"}, {"name": "2 Samuel", "file": "11-2SAengwebp.usfm"}, {"name": "1 Kings", "file": "12-1KIengwebp.usfm"}, {"name": "2 Kings", "file": "13-2KIengwebp.usfm"}, {"name": "1 Chronicles", "file": "14-1CHengwebp.usfm"}, {"name": "2 Chronicles", "file": "15-2CHengwebp.usfm"}, {"name": "Ezra", "file": "16-EZRengwebp.usfm"}, {"name": "Nehemiah", "file": "17-NEHengwebp.usfm"}, {"name": "Esther", "file": "18-ESTengwebp.usfm"}, {"name": "Job", "file": "19-JOBengwebp.usfm"}, {"name": "Psalms", "file": "20-PSAengwebp.usfm"}, {"name": "Proverbs", "file": "21-PROengwebp.usfm"}, {"name": "Ecclesiastes", "file": "22-ECCengwebp.usfm"}, {"name": "Song of Solomon", "file": "23-SNGengwebp.usfm"}, {"name": "Isaiah", "file": "24-ISAengwebp.usfm"}, {"name": "Jeremiah", "file": "25-JERengwebp.usfm"}, {"name": "Lamentations", "file": "26-LAMengwebp.usfm"}, {"name": "Ezekiel", "file": "27-EZKengwebp.usfm"}, {"name": "Daniel", "file": "28-DANengwebp.usfm"}, {"name": "Hosea", "file": "29-HOSengwebp.usfm"}, {"name": "Joel", "file": "30-JOLengwebp.usfm"}, {"name": "Amos", "file": "31-AMOengwebp.usfm"}, {"name": "Obadiah", "file": "32-OBAengwebp.usfm"}, {"name": "Jonah", "file": "33-JONengwebp.usfm"}, {"name": "Micah", "file": "34-MICengwebp.usfm"}, {"name": "Nahum", "file": "35-NAMengwebp.usfm"}, {"name": "Habakkuk", "file": "36-HABengwebp.usfm"}, {"name": "Zephaniah", "file": "37-ZEPengwebp.usfm"}, {"name": "Haggai", "file": "38-HAGengwebp.usfm"}, {"name": "Zechariah", "file": "39-ZECengwebp.usfm"}, {"name": "Malachi", "file": "40-MALengwebp.usfm"}, {"name": "Matthew", "file": "70-MATengwebp.usfm"}, {"name": "Mark", "file": "71-MRKengwebp.usfm"}, {"name": "Luke", "file": "72-LUKengwebp.usfm"}, {"name": "John", "file": "73-JHNengwebp.usfm"}, {"name": "Acts", "file": "74-ACTengwebp.usfm"}, {"name": "Romans", "file": "75-ROMengwebp.usfm"}, {"name": "1 Corinthians", "file": "76-1COengwebp.usfm"}, {"name": "2 Corinthians", "file": "77-2COengwebp.usfm"}, {"name": "Galatians", "file": "78-GALengwebp.usfm"}, {"name": "Ephesians", "file": "79-EPHengwebp.usfm"}, {"name": "Philippians", "file": "80-PHPengwebp.usfm"}, {"name": "Colossians", "file": "81-COLengwebp.usfm"}, {"name": "1 Thessalonians", "file": "82-1THengwebp.usfm"}, {"name": "2 Thessalonians", "file": "83-2THengwebp.usfm"}, {"name": "1 Timothy", "file": "84-1TIengwebp.usfm"}, {"name": "2 Timothy", "file": "85-2TIengwebp.usfm"}, {"name": "Titus", "file": "86-TITengwebp.usfm"}, {"name": "Philemon", "file": "87-PHMengwebp.usfm"}, {"name": "Hebrews", "file": "88-HEBengwebp.usfm"}, {"name": "James", "file": "89-JASengwebp.usfm"}, {"name": "1 Peter", "file": "90-1PEengwebp.usfm"}, {"name": "2 Peter", "file": "91-2PEengwebp.usfm"}, {"name": "1 John", "file": "92-1JNengwebp.usfm"}, {"name": "2 John", "file": "93-2JNengwebp.usfm"}, {"name": "3 John", "file": "94-3JNengwebp.usfm"}, {"name": "Jude", "file": "95-JUDengwebp.usfm"}, {"name": "Revelation", "file": "96-REVengwebp.usfm"}];
+let currentBibleBook=0,currentBibleChapter=1,bibleChapters=[],bibleLoadToken=0;
+function cleanUSFM(s){
+ return s.replace(/\\f .*?\\f\\*/gs,' ').replace(/\\x .*?\\x\\*/gs,' ')
+ .replace(/\\w ([^|]+)\\w\\*/g,'$1').replace(/\\[a-zA-Z0-9]+\\*?/g,' ')
+ .replace(/\\[+][a-zA-Z0-9]+\\*?/g,' ').replace(/\\[|][^ ]+/g,' ')
+ .replace(/\\s+/g,' ').trim();
+}
+function parseUSFM(src){
+ const lines=src.replace(/\\r/g,'').split('\\n');let chapters=[],chapter=null,verse=null;
+ for(const line of lines){
+  let m=line.match(/^\\s*\\c\\s+(\\d+)/);if(m){chapter={number:+m[1],verses:[]};chapters.push(chapter);verse=null;continue;}
+  m=line.match(/^\\s*\\v\\s+(\\d+[a-z]?)(?:\\s+)(.*)$/);if(m&&chapter){verse={number:m[1],text:cleanUSFM(m[2])};chapter.verses.push(verse);continue;}
+  if(verse && line.trim() && !/^\\s*\\/.test(line)) verse.text+=' '+cleanUSFM(line);
+ }
+ return chapters;
+}
+async function loadBibleBook(index){
+ currentBibleBook=index;currentBibleChapter=1;const token=++bibleLoadToken;
+ const book=WEB_BOOKS[index],status=document.getElementById('bibleStatus'),passage=document.getElementById('biblePassage');
+ status.textContent='Loading '+book.name+'…';passage.innerHTML='<p class="note">Loading Scripture…</p>';
+ try{
+  const response=await fetch('./'+book.file);if(!response.ok)throw new Error('HTTP '+response.status);
+  const source=await response.text();if(token!==bibleLoadToken)return;
+  bibleChapters=parseUSFM(source);if(!bibleChapters.length)throw new Error('No chapters found in USFM file');
+  const select=document.getElementById('bibleChapter');select.innerHTML=bibleChapters.map(c=>`<option value="${c.number}">Chapter ${c.number}</option>`).join('');
+  select.value='1';status.textContent=book.name+' loaded · '+bibleChapters.length+' chapters';renderBibleChapter();
+ }catch(e){status.textContent='Could not load '+book.name+'. Check that '+book.file+' is beside index.html in GitHub. ('+e.message+')';passage.innerHTML='<p class="note">The Bible file could not be loaded. Check the filename and try again.</p>';}
+}
+function renderBibleChapter(){
+ const chapter=bibleChapters.find(c=>c.number===currentBibleChapter);if(!chapter)return;
+ const book=WEB_BOOKS[currentBibleBook];document.getElementById('bibleHeading').textContent=book.name+' '+chapter.number;
+ const query=document.getElementById('bibleSearch').value.trim().toLowerCase();
+ const matches=chapter.verses.filter(v=>!query||v.text.toLowerCase().includes(query));
+ document.getElementById('biblePassage').innerHTML=matches.length?matches.map(v=>`<p><sup>${escapeHTML(v.number)}</sup>${escapeHTML(v.text)}</p>`).join(''):'<p class="note">No matching verses in this chapter.</p>';
+ document.getElementById('bibleChapter').value=String(chapter.number);
+ document.getElementById('prevChapter').disabled=currentBibleChapter===1;
+ document.getElementById('nextChapter').disabled=currentBibleChapter===bibleChapters.length;
+}
+function initBibleReader(){
+ const bookSelect=document.getElementById('bibleBook');
+ bookSelect.innerHTML=WEB_BOOKS.map((b,i)=>`<option value="${i}">${b.name}</option>`).join('');
+ bookSelect.addEventListener('change',()=>loadBibleBook(+bookSelect.value));
+ document.getElementById('bibleChapter').addEventListener('change',e=>{currentBibleChapter=+e.target.value;renderBibleChapter();});
+ document.getElementById('bibleSearch').addEventListener('input',renderBibleChapter);
+ document.getElementById('prevChapter').addEventListener('click',()=>{if(currentBibleChapter>1){currentBibleChapter--;renderBibleChapter();}});
+ document.getElementById('nextChapter').addEventListener('click',()=>{if(currentBibleChapter<bibleChapters.length){currentBibleChapter++;renderBibleChapter();}});
+ loadBibleBook(0);
+}
+
+function render(){rollPeriods();const d=new Date();document.getElementById('todayLabel').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();renderQuests();renderPrayer();renderProgress()}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2100)}
+function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='abide-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Backup export started.')}
+function importData(){document.getElementById('importFile').click()}
+function handleImport(event){const file=event.target.files&&event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const s=JSON.parse(reader.result);if(!validState(s))throw new Error('Invalid');if(!confirm('Import this backup? It will replace the progress currently on this device.'))return;state={...fresh(),...s};rollPeriods();persist();toast('Backup imported.')}catch(e){toast('That file is not a valid Abide backup.')}event.target.value=''};reader.readAsText(file)}
+function resetData(){if(!confirm('Reset all Abide progress, reflections, and prayer entries on this device? This cannot be undone.'))return;state=fresh();persist();document.getElementById('prayerText').value='';document.getElementById('reflection').value='';toast('Game data reset.')}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+render();
+initBibleReader();
+</script>
+</body>
+</html>
